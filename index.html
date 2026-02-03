@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio César Maunoury - Netfolio</title>
+    <!-- Tailwind CSS pour le style -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons pour les icônes -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* Masquer la barre de défilement tout en gardant le scroll */
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .scrollbar-hide {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+        /* Animations fluides */
+        html {
+            scroll-behavior: smooth;
+        }
+        /* Animation d'apparition */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+    </style>
+</head>
+<body class="bg-[#141414] text-white font-sans selection:bg-red-600 selection:text-white overflow-x-hidden">
+
+    <!-- NAVBAR -->
+    <nav id="navbar" class="fixed top-0 w-full z-50 transition-all duration-700 bg-gradient-to-b from-black/80 to-transparent px-4 md:px-12 py-4 flex items-center justify-between">
+        <div class="flex items-center space-x-8">
+            <div onclick="window.scrollTo(0,0)" class="text-red-600 text-3xl md:text-4xl font-bold tracking-tighter cursor-pointer hover:scale-105 transition duration-300">
+                CÉSAR
+            </div>
+            <ul class="hidden md:flex space-x-6 text-sm font-medium text-gray-300">
+                <li onclick="window.scrollTo(0,0)" class="text-white font-bold cursor-pointer hover:text-red-500 transition">Accueil</li>
+                <li onclick="document.getElementById('experiences').scrollIntoView()" class="hover:text-white cursor-pointer transition">Séries (Expériences)</li>
+                <li onclick="document.getElementById('passions').scrollIntoView()" class="hover:text-white cursor-pointer transition">Films (Passions)</li>
+                <li onclick="document.getElementById('objectifs').scrollIntoView()" class="hover:text-white cursor-pointer transition">Ma Liste (Objectifs)</li>
+            </ul>
+        </div>
+        <div class="flex items-center space-x-6 text-sm text-gray-300">
+            <a href="https://www.linkedin.com/in/césar-maunoury-9b2a13277" target="_blank" class="hover:text-white transition transform hover:scale-110">
+                <i data-lucide="linkedin" class="w-6 h-6"></i>
+            </a>
+            <div class="w-8 h-8 bg-red-600 rounded flex items-center justify-center font-bold text-white shadow-lg cursor-pointer transform hover:rotate-12 transition">
+                CM
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header id="hero" class="relative w-full h-screen flex flex-col justify-center">
+        <!-- Background Overlay -->
+        <div class="absolute inset-0 z-0">
+           <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1574267432553-4b4628081c31?q=80&w=2031&auto=format&fit=crop')] bg-cover bg-center"></div>
+           <div class="absolute inset-0 bg-gradient-to-r from-[#141414] via-[#141414]/80 to-transparent"></div>
+           <div class="absolute inset-0 bg-gradient-to-t from-[#141414] via-transparent to-transparent"></div>
+        </div>
+
+        <!-- Hero Content -->
+        <div class="relative z-10 px-4 md:px-12 w-full md:w-3/4 lg:w-1/2 pt-20">
+            <div class="flex flex-col items-start mb-8 animate-fade-in-down">
+                <div class="flex items-center space-x-3 mb-4">
+                    <span class="text-red-600 font-bold text-2xl tracking-widest drop-shadow-md">NETFOLIO</span>
+                    <span class="text-gray-200 text-sm font-bold tracking-[0.3em] uppercase drop-shadow-md border-l border-gray-500 pl-3">Série Originale</span>
+                </div>
+                
+                <h1 class="text-5xl md:text-7xl lg:text-8xl font-black leading-none tracking-tighter drop-shadow-2xl mb-4 text-white">
+                    CÉSAR <br/> MAUNOURY
+                </h1>
+                
+                <div class="flex flex-wrap items-center gap-4 text-gray-300 text-sm md:text-base font-medium mt-2">
+                    <span class="text-green-400 font-bold">Recommandé à 98%</span>
+                    <span class="bg-gray-600/60 border border-gray-500 px-2 py-0.5 text-xs text-white rounded-sm backdrop-blur-sm">2026</span>
+                    <span class="border border-gray-500 px-1 text-xs text-gray-300 rounded-sm">HD</span>
+                    <span class="flex items-center gap-1"><i data-lucide="map-pin" class="w-3 h-3"></i> Paris</span>
+                </div>
+            </div>
+
+            <div class="mb-10 max-w-xl animate-fade-in-up delay-100 space-y-4">
+                <h2 class="text-2xl md:text-3xl font-bold text-white leading-tight">
+                    Alternance Marketing • <span class="text-red-600">Septembre 2026</span>
+                </h2>
+                <p class="text-lg md:text-xl text-gray-200 leading-relaxed font-light drop-shadow-md">
+                    Étudiant passionné par l'industrie du divertissement. Mon objectif ? Rejoindre l'équipe Netflix pour allier 
+                    <span class="text-white font-medium"> analyse de données</span>, 
+                    <span class="text-white font-medium"> stratégie de contenu</span> et 
+                    <span class="text-white font-medium"> expérience fan</span>.
+                </p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-4 animate-fade-in-up delay-200 pb-10">
+                <a href="mailto:cesar.maunoury04@em-normandie.fr"
+                   class="flex items-center justify-center px-8 py-3 bg-white text-black font-bold rounded hover:bg-white/90 transition transform hover:scale-105 text-lg shadow-[0_0_20px_rgba(255,255,255,0.3)] min-w-[200px]">
+                    <i data-lucide="play" class="mr-3 fill-black w-6 h-6"></i> Me Contacter
+                </a>
+                <button onclick="openModal('positionnement')"
+                        class="flex items-center justify-center px-8 py-3 bg-gray-600/60 text-white font-bold rounded hover:bg-gray-600/40 transition transform hover:scale-105 text-lg backdrop-blur-md min-w-[200px]">
+                    <i data-lucide="info" class="mr-3 w-6 h-6"></i> Mon Positionnement
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- CONTENT AREA -->
+    <div class="relative z-20 pb-10 bg-[#141414]">
+        
+        <!-- SECTION 1: OBJECTIFS -->
+        <section id="objectifs" class="px-4 md:px-12 -mt-10 md:-mt-20 relative mb-16 z-30 pt-10 scroll-mt-24">
+             <div class="flex items-center mb-6">
+                <h2 class="text-xl md:text-2xl font-bold text-white flex items-center drop-shadow-lg">
+                    🎯 MON OBJECTIF EN ALTERNANCE <i data-lucide="trending-up" class="ml-3 text-red-600 w-6 h-6"></i>
+                </h2>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <!-- Card 1 -->
+                <div class="bg-[#181818] p-6 rounded hover:bg-[#222] transition duration-300 border-l-4 border-red-600 shadow-xl group cursor-default">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-bold text-lg text-white group-hover:text-red-500 transition">Ce que je souhaite apprendre</h3>
+                        <i data-lucide="target" class="text-gray-500 group-hover:text-white transition w-6 h-6"></i>
+                    </div>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li class="flex items-start"><i data-lucide="check" class="text-red-600 mr-2 mt-1 shrink-0 w-4 h-4"></i> Le marketing des contenus et formats audiovisuels</li>
+                        <li class="flex items-start"><i data-lucide="check" class="text-red-600 mr-2 mt-1 shrink-0 w-4 h-4"></i> Les stratégies d’acquisition, d’engagement et de fidélisation</li>
+                        <li class="flex items-start"><i data-lucide="check" class="text-red-600 mr-2 mt-1 shrink-0 w-4 h-4"></i> L’analyse des comportements spectateurs</li>
+                    </ul>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-[#181818] p-6 rounded hover:bg-[#222] transition duration-300 border-l-4 border-white shadow-xl group cursor-default">
+                     <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-bold text-lg text-white">Le type d’équipe que je recherche</h3>
+                        <i data-lucide="brain" class="text-gray-500 group-hover:text-white transition w-6 h-6"></i>
+                    </div>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li class="flex items-start"><i data-lucide="check" class="text-white mr-2 mt-1 shrink-0 w-4 h-4"></i> Une équipe marketing exigeante et collaborative</li>
+                        <li class="flex items-start"><i data-lucide="check" class="text-white mr-2 mt-1 shrink-0 w-4 h-4"></i> Un environnement créatif, structuré et orienté impact</li>
+                        <li class="flex items-start"><i data-lucide="check" class="text-white mr-2 mt-1 shrink-0 w-4 h-4"></i> Des projets concrets avec responsabilité opérationnelle</li>
+                    </ul>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-[#181818] p-6 rounded hover:bg-[#222] transition duration-300 border-l-4 border-red-600 shadow-xl group cursor-default">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-bold text-lg text-white group-hover:text-red-500 transition">Ce que je peux apporter</h3>
+                        <i data-lucide="award" class="text-gray-500 group-hover:text-white transition w-6 h-6"></i>
+                    </div>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li class="flex items-start"><i data-lucide="check" class="text-green-500 mr-2 mt-1 shrink-0 w-4 h-4"></i> Une rigueur opérationnelle forte</li>
+                        <li class="flex items-start"><i data-lucide="check" class="text-green-500 mr-2 mt-1 shrink-0 w-4 h-4"></i> Un sens du détail et de l’image de marque</li>
+                        <li class="flex items-start"><i data-lucide="check" class="text-green-500 mr-2 mt-1 shrink-0 w-4 h-4"></i> Capacité à analyser des contenus et à structurer des idées</li>
+                        <li class="flex items-start"><i data-lucide="check" class="text-green-500 mr-2 mt-1 shrink-0 w-4 h-4"></i> Un engagement total et une fiabilité éprouvée</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: EXPÉRIENCES -->
+        <div id="experiences" class="mb-12 px-4 md:px-12 group/row relative z-10 animate-fade-in-up scroll-mt-24">
+            <h2 class="text-xl md:text-2xl font-bold text-gray-200 mb-4 hover:text-white transition cursor-pointer flex items-center group-hover/row:text-white">
+                Expériences Professionnelles 
+                <span class="text-xs font-normal text-cyan-400 ml-4 opacity-0 group-hover/row:opacity-100 transition-opacity flex items-center">
+                  Tout explorer <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                </span>
+            </h2>
+            <div class="relative group">
+                <div id="experiences-list" class="flex space-x-4 overflow-x-auto pb-6 scrollbar-hide scroll-smooth">
+                    <!-- JS will populate this -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- SECTION 3: PASSIONS -->
+        <div id="passions" class="mb-12 px-4 md:px-12 group/row relative z-10 animate-fade-in-up scroll-mt-24">
+            <h2 class="text-xl md:text-2xl font-bold text-gray-200 mb-4 hover:text-white transition cursor-pointer flex items-center group-hover/row:text-white">
+                Passions & Centres d'Intérêt 
+                <span class="text-xs font-normal text-cyan-400 ml-4 opacity-0 group-hover/row:opacity-100 transition-opacity flex items-center">
+                  Tout explorer <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                </span>
+            </h2>
+            <div class="relative group">
+                <div id="passions-list" class="flex space-x-4 overflow-x-auto pb-6 scrollbar-hide scroll-smooth">
+                    <!-- JS will populate this -->
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 4: MÉTHODE -->
+        <div id="method" class="mb-12 px-4 md:px-12 group/row relative z-10 animate-fade-in-up scroll-mt-24">
+            <h2 class="text-xl md:text-2xl font-bold text-gray-200 mb-4 hover:text-white transition cursor-pointer flex items-center group-hover/row:text-white">
+                Ma Méthode de Réflexion Marketing
+                <span class="text-xs font-normal text-cyan-400 ml-4 opacity-0 group-hover/row:opacity-100 transition-opacity flex items-center">
+                  Tout explorer <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                </span>
+            </h2>
+            <div class="relative group">
+                <div id="method-list" class="flex space-x-4 overflow-x-auto pb-6 scrollbar-hide scroll-smooth">
+                    <!-- JS will populate this -->
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 5: COMPÉTENCES -->
+        <section class="px-4 md:px-12 mb-24 mt-16">
+            <h2 class="text-xl md:text-2xl font-bold text-gray-200 mb-8 flex items-center">
+                Détails Techniques <i data-lucide="zap" class="ml-2 text-yellow-500 w-6 h-6" fill="currentColor"></i>
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Marketing -->
+                <div class="bg-[#1a1a1a] rounded-lg p-6 border-t-4 border-red-600 hover:bg-[#252525] transition duration-300 transform hover:-translate-y-1 shadow-lg">
+                    <h3 class="text-lg font-bold text-white mb-4 uppercase tracking-wider">Marketing</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-[#333] text-gray-200 text-xs rounded border border-[#444]">Analyse audiences</span>
+                        <span class="px-3 py-1 bg-[#333] text-gray-200 text-xs rounded border border-[#444]">Positionnement</span>
+                        <span class="px-3 py-1 bg-[#333] text-gray-200 text-xs rounded border border-[#444]">Stratégie contenus</span>
+                        <span class="px-3 py-1 bg-[#333] text-gray-200 text-xs rounded border border-[#444]">Fidélisation</span>
+                    </div>
+                </div>
+                <!-- Créatif -->
+                <div class="bg-[#1a1a1a] rounded-lg p-6 border-t-4 border-blue-500 hover:bg-[#252525] transition duration-300 transform hover:-translate-y-1 shadow-lg">
+                    <h3 class="text-lg font-bold text-white mb-4 uppercase tracking-wider">Créatif</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-[#333] text-gray-200 text-xs rounded border border-[#444]">Storytelling</span>
+                        <span class="px-3 py-1 bg-[#333] text-gray-200 text-xs rounded border border-[#444]">Conception visuelle</span>
+                        <span class="px-3 py-1 bg-[#333] text-gray-200 text-xs rounded border border-[#444]">Rédaction</span>
+                        <span class="px-3 py-1 bg-[#333] text-gray-200 text-xs rounded border border-[#444]">Synthèse</span>
+                    </div>
+                </div>
+                <!-- Outils -->
+                <div class="bg-[#1a1a1a] rounded-lg p-6 border-t-4 border-green-500 hover:bg-[#252525] transition duration-300 transform hover:-translate-y-1 shadow-lg">
+                    <h3 class="text-lg font-bold text-white mb-4 uppercase tracking-wider">Outils</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-[#333] text-gray-200 text-xs rounded border border-[#444]">Pack Office</span>
+                        <span class="px-3 py-1 bg-[#333] text-gray-200 text-xs rounded border border-[#444]">Canva</span>
+                        <span class="px-3 py-1 bg-[#333] text-gray-200 text-xs rounded border border-[#444]">Analyse Données</span>
+                        <span class="px-3 py-1 bg-[#333] text-gray-200 text-xs rounded border border-[#444]">Reporting</span>
+                    </div>
+                </div>
+                <!-- Langues & Soft -->
+                <div class="bg-[#1a1a1a] rounded-lg p-6 border-t-4 border-yellow-500 hover:bg-[#252525] transition duration-300 transform hover:-translate-y-1 shadow-lg">
+                    <h3 class="text-lg font-bold text-white mb-4 uppercase tracking-wider">Langues & Soft</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-[#333] text-gray-200 text-xs rounded border border-[#444]">Anglais (TOEIC 765)</span>
+                        <span class="px-3 py-1 bg-[#333] text-gray-200 text-xs rounded border border-[#444]">Rigueur</span>
+                        <span class="px-3 py-1 bg-[#333] text-gray-200 text-xs rounded border border-[#444]">Adaptabilité</span>
+                        <span class="px-3 py-1 bg-[#333] text-gray-200 text-xs rounded border border-[#444]">Esprit d'équipe</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 6: CONTACT & BONUS -->
+        <section class="px-4 md:px-12 mb-20">
+            <div class="border-t border-gray-800 pt-10">
+                <h2 class="text-2xl font-bold text-white mb-8">Bonus & Casting</h2>
+                <div class="bg-gradient-to-r from-[#1a1a1a] to-[#0f0f0f] rounded-xl p-8 md:p-12 flex flex-col md:flex-row items-center justify-between border border-gray-800 relative overflow-hidden">
+                    
+                    <!-- Decor -->
+                    <div class="absolute top-0 right-0 w-64 h-64 bg-red-600/10 rounded-full blur-3xl -mr-16 -mt-16 pointer-events-none"></div>
+
+                    <div class="md:w-2/3 mb-8 md:mb-0 relative z-10">
+                        <h3 class="text-3xl font-black text-white mb-4">PRÊT POUR LA PROCHAINE SAISON ?</h3>
+                        <p class="text-gray-400 text-lg mb-6 max-w-xl">
+                            Le scénario est écrit, les compétences sont prêtes. Il ne manque plus que le plateau de tournage.
+                            Discutons de mon alternance chez Netflix pour Septembre 2026.
+                        </p>
+                        <div class="flex flex-col md:flex-row flex-wrap gap-4 mt-6">
+                             <!-- CV Button -->
+                             <a href="https://drive.google.com/file/d/1hv53PKom3k2PqgFXuF9icMikYmw6fzCd/view?usp=drive_link" target="_blank"
+                                class="flex items-center px-6 py-3 bg-[#E50914] text-white rounded font-bold hover:bg-[#b20710] transition shadow-lg w-fit">
+                                <i data-lucide="file-text" class="mr-2 w-5 h-5"></i> Mon CV
+                             </a>
+
+                             <a href="https://www.linkedin.com/in/césar-maunoury-9b2a13277" target="_blank"
+                                class="flex items-center px-6 py-3 bg-[#0077b5] text-white rounded font-bold hover:bg-[#006396] transition shadow-lg w-fit">
+                                <i data-lucide="linkedin" class="mr-2 w-5 h-5"></i> LinkedIn
+                             </a>
+                             
+                             <!-- Email Copy -->
+                             <div onclick="copyEmail()" class="flex items-center px-6 py-3 bg-white/10 border border-gray-600 text-white rounded font-medium backdrop-blur-sm cursor-pointer hover:bg-white/20 transition group w-fit select-none">
+                                <span id="email-icon-area" class="flex items-center">
+                                    <i data-lucide="mail" class="mr-2 text-red-600 group-hover:scale-110 transition w-5 h-5"></i>
+                                    <span class="group-hover:text-red-100 transition">cesar.maunoury04@em-normandie.fr</span>
+                                    <i data-lucide="copy" class="ml-3 text-gray-400 opacity-0 group-hover:opacity-100 transition w-4 h-4"></i>
+                                </span>
+                                <span id="email-success-area" class="hidden flex items-center">
+                                    <i data-lucide="check-circle" class="mr-2 text-green-500 w-5 h-5"></i>
+                                    <span class="text-green-400">Email copié !</span>
+                                </span>
+                             </div>
+                        </div>
+                    </div>
+
+                    <div class="md:w-1/3 flex justify-center relative z-10 mt-8 md:mt-0">
+                        <div class="text-center">
+                            <div class="w-24 h-24 bg-red-600 rounded-full flex items-center justify-center text-4xl font-bold text-white shadow-2xl mx-auto mb-4 border-4 border-[#141414]">
+                                CM
+                            </div>
+                            <p class="text-gray-400 text-sm tracking-widest uppercase font-bold">César Maunoury</p>
+                            <p class="text-gray-600 text-xs mt-1">Recrue 2026</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="px-4 md:px-12 py-12 text-gray-500 text-sm bg-black border-t border-gray-900">
+        <div class="max-w-4xl mx-auto text-center md:text-left">
+            <p class="text-[10px] mb-4">
+                © 2026 César Maunoury Portfolio. Ce site est un portfolio personnel créatif (Fan Art).
+            </p>
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                 <div class="flex space-x-4 mb-4 md:mb-0">
+                    <span class="cursor-pointer hover:text-white">Conditions d'utilisation</span>
+                    <span class="cursor-pointer hover:text-white">Confidentialité</span>
+                    <span class="cursor-pointer hover:text-white">Préférences de cookies</span>
+                 </div>
+                 <div class="border border-gray-600 px-2 py-1 text-xs text-gray-400">
+                    Service Code: 202-6-NETFLIX
+                 </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL -->
+    <div id="modal" class="fixed inset-0 z-[60] hidden flex items-center justify-center p-4 bg-black/80 backdrop-blur-md transition-opacity duration-300" onclick="closeModal()">
+        <div class="bg-[#181818] w-full max-w-4xl rounded-lg shadow-2xl overflow-hidden relative animate-in zoom-in-95 duration-200 max-h-[90vh] flex flex-col" onclick="event.stopPropagation()">
+            
+            <!-- Header Image Modal -->
+            <div class="h-64 md:h-96 relative shrink-0">
+               <img id="modal-img" src="" alt="Title" class="w-full h-full object-cover"/>
+               <div class="absolute inset-0 bg-gradient-to-t from-[#181818] via-[#181818]/40 to-transparent"></div>
+              
+              <button onclick="closeModal()" class="absolute top-4 right-4 bg-[#181818]/80 rounded-full p-2 hover:bg-white hover:text-black transition z-20 group">
+                <i data-lucide="x" class="w-6 h-6 group-hover:rotate-90 transition duration-300"></i>
+              </button>
+              
+              <div class="absolute bottom-0 left-0 p-8 w-full bg-gradient-to-t from-[#181818] to-transparent pt-20">
+                <h2 id="modal-title" class="text-3xl md:text-5xl font-black mb-3 drop-shadow-lg tracking-tight text-white leading-tight"></h2>
+                <div class="flex items-center space-x-4 text-sm font-medium">
+                   <span id="modal-match" class="text-green-400 font-bold"></span>
+                   <span id="modal-duration" class="text-gray-300"></span>
+                   <span class="border border-gray-500 px-1 text-xs text-gray-400 rounded-sm">HD</span>
+                   <span id="modal-role" class="text-gray-200 italic"></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Content Modal -->
+            <div class="p-8 overflow-y-auto">
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="md:col-span-2">
+                  <div class="flex items-center space-x-3 mb-6">
+                    <button class="bg-white text-black px-6 py-2 rounded font-bold flex items-center hover:bg-gray-200 transition cursor-default text-sm md:text-base">
+                      <i data-lucide="play" class="mr-2 fill-black w-5 h-5"></i> Lire la description
+                    </button>
+                    <button class="border border-gray-500 text-gray-400 rounded-full p-2 hover:border-white hover:text-white transition">
+                      <i data-lucide="plus" class="w-5 h-5"></i>
+                    </button>
+                    <button class="border border-gray-500 text-gray-400 rounded-full p-2 hover:border-white hover:text-white transition">
+                      <i data-lucide="thumbs-up" class="w-5 h-5"></i>
+                    </button>
+                  </div>
+                  
+                  <div id="modal-desc" class="text-white text-base md:text-lg leading-relaxed mb-8 font-light"></div>
+                  
+                  <div class="border-t border-gray-700 pt-6 mt-4">
+                     <h4 class="font-bold text-white mb-4 text-lg flex items-center">
+                        <i data-lucide="zap" class="mr-2 text-yellow-500 w-5 h-5" fill="currentColor"></i> 
+                        Points Clés & Compétences
+                     </h4>
+                     <div id="modal-skills" class="flex flex-wrap gap-3"></div>
+                  </div>
+                </div>
+
+                <div class="text-sm text-gray-400 space-y-5 md:border-l md:border-gray-800 md:pl-6">
+                   <div>
+                       <span class="text-gray-500 block mb-1">Catégorie :</span> 
+                       <span id="modal-genre" class="text-gray-200 font-medium"></span>
+                   </div>
+                   <div>
+                       <span class="text-gray-500 block mb-1">Ambiance :</span> 
+                       <span class="text-gray-200 font-medium">Exigeante, Dynamique</span>
+                   </div>
+                   <div>
+                       <span class="text-gray-500 block mb-1">Casting :</span> 
+                       <span class="text-gray-200 font-medium">César Maunoury</span>
+                   </div>
+                </div>
+              </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT DATA AND LOGIC -->
+    <script>
+        // --- DATA ---
+        const positionnementContent = {
+            title: "MON POSITIONNEMENT",
+            genre: "Manifeste",
+            match: "100% Match",
+            duration: "Vision",
+            imgUrl: "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?q=80&w=2070&auto=format&fit=crop", 
+            description: "Je suis attiré par un marketing exigeant, précis et orienté résultats, fondé sur : la compréhension fine des audiences, la valorisation intelligente des contenus, et la performance business.<br/><br/><span class='italic text-gray-400'>\"Mon approche repose sur une conviction simple : un bon contenu mérite un marketing à la hauteur de sa qualité. Comprendre pourquoi un programme fonctionne, pour qui, et comment prolonger sa portée est ce qui m’anime au quotidien.\"</span>",
+            skills: ["Audiences", "Valorisation Contenus", "Performance"]
+        };
+
+        const experiences = [
+            {
+                id: 1,
+                title: "Roland-Garros",
+                role: "Hospitality VIP",
+                genre: "Sport & Luxe",
+                match: "98% Match",
+                duration: "Saison 2024",
+                description: "Accueil de prestige d'une clientèle internationale haut de gamme. Gestion de l'expérience spectateur dans un contexte premium. Résolution de problématiques logistiques sous forte pression.",
+                skills: ["Expérience Utilisateur", "Image de Marque", "Excellence"],
+                imgUrl: "https://images.unsplash.com/photo-1595435934249-5df7ed86e1c0?q=80&w=2000&auto=format&fit=crop"
+            },
+            {
+                id: 2,
+                title: "Aviapartner",
+                role: "Opérations Logistiques",
+                genre: "Aérien",
+                match: "95% Match",
+                duration: "CDD",
+                description: "Respect de process stricts et protocoles de sécurité. Coordination d'équipes dans un environnement sous contrainte de temps. Gestion des imprévus opérationnels.",
+                skills: ["Fiabilité", "Coordination", "Performance"],
+                imgUrl: "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?q=80&w=2000&auto=format&fit=crop"
+            },
+            {
+                id: 3,
+                title: "AXA Assurances",
+                role: "Agence",
+                genre: "Finance",
+                match: "90% Match",
+                duration: "Stage",
+                description: "Gestion administrative d'un portefeuille client. Support actif à la relation commerciale. Compréhension des besoins clients et suivi rigoureux.",
+                skills: ["Relation Client", "Confiance", "Rigueur"],
+                imgUrl: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=2000&auto=format&fit=crop"
+            },
+            {
+                id: 4,
+                title: "LeFrenchWay",
+                role: "Bras Droit CEO",
+                genre: "Start-up",
+                match: "88% Match",
+                duration: "Stage",
+                description: "Immersion directe auprès du CEO. Participation aux réunions du comité de direction. Compréhension des enjeux stratégiques et de gouvernance.",
+                skills: ["Vision Business", "Stratégie", "Prise de recul"],
+                imgUrl: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=2000&auto=format&fit=crop"
+            },
+            {
+                id: 5,
+                title: "Restauration",
+                role: "Service & Cuisine",
+                genre: "Service",
+                match: "85% Match",
+                duration: "Jobs Étudiants",
+                description: "Environnements à forte pression et forte affluence. Coordination salle-cuisine et travail en équipe. Garantie de la satisfaction client.",
+                skills: ["Réactivité", "Esprit Collectif", "Terrain"],
+                imgUrl: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=2000&auto=format&fit=crop"
+            }
+        ];
+
+        const passions = [
+            {
+                id: 101,
+                title: "Cinéma & Séries",
+                subtitle: "Analyse de contenu",
+                genre: "Culture",
+                match: "Passion",
+                duration: "Toujours",
+                description: "Le cinéma n'est pas qu'un divertissement, c'est une industrie de l'attention. J'analyse comment une œuvre trouve son public, du positionnement éditorial à la campagne de lancement. Je suis fasciné par la capacité de Netflix à transformer des histoires locales en conversations mondiales.",
+                skills: ["Storytelling", "Analyse culturelle", "Tendances"],
+                imgUrl: "https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?q=80&w=2000&auto=format&fit=crop"
+            },
+            {
+                id: 102,
+                title: "Sport",
+                subtitle: "Tennis & Performance",
+                genre: "Compétition",
+                match: "Mental",
+                duration: "Hebdo",
+                description: "La pratique du tennis en compétition m'a enseigné que la performance se joue dans les détails. Sur le court comme en entreprise, la rigueur, la gestion du stress et la capacité à rebondir immédiatement après un échec sont des atouts indispensables.",
+                skills: ["Discipline", "Gestion de la pression", "Résilience"],
+                imgUrl: "https://images.unsplash.com/photo-1554068865-24cecd4e34b8?q=80&w=2070&auto=format&fit=crop"
+            },
+            {
+                id: 103,
+                title: "Jeux d'Échecs",
+                subtitle: "Stratégie (The Queen's Gambit)",
+                genre: "Stratégie",
+                match: "Logique",
+                duration: "Quotidien",
+                description: "Comme dans 'Le Jeu de la Dame', chaque coup a une conséquence. Les échecs m'ont appris à structurer ma pensée, à anticiper les scénarios futurs et à adapter ma stratégie en temps réel face à l'adversaire. Une gymnastique intellectuelle que j'applique directement à la résolution de problématiques marketing.",
+                skills: ["Planification", "Anticipation", "Vision long terme"],
+                imgUrl: "https://images.unsplash.com/photo-1580541832626-2a7131ee809f?q=80&w=2070&auto=format&fit=crop"
+            }
+        ];
+
+        const methodologie = [
+            {
+                id: 301,
+                title: "1. Comprendre l'ADN",
+                role: "Analyse",
+                genre: "Fondation",
+                match: "Valeurs",
+                duration: "Step 1",
+                description: "Mon point de départ est toujours l'identité. Je réalise un audit complet pour comprendre l'ADN de la marque, son histoire et ses valeurs profondes. Cela garantit que chaque initiative marketing ne soit pas seulement performante, mais authentique et cohérente avec la vision long terme de l'entreprise.",
+                skills: ["Identité", "Valeurs", "Authenticité"],
+                imgUrl: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?q=80&w=2071&auto=format&fit=crop"
+            },
+            {
+                id: 302,
+                title: "2. Identifier la Cible",
+                role: "Ciblage",
+                genre: "Audience",
+                match: "Insights",
+                duration: "Step 2",
+                description: "À qui s'adresse-t-on vraiment ? Au-delà des données démographiques, je cherche à comprendre les psychographies : les motivations, les freins et les habitudes de consommation culturelle. J'utilise la data pour segmenter l'audience et personnaliser le message afin de transformer de simples spectateurs en fans engagés.",
+                skills: ["Personas", "Attentes", "Data"],
+                imgUrl: "https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=2070&auto=format&fit=crop"
+            },
+            {
+                id: 303,
+                title: "3. Définir l'Objectif",
+                role: "Stratégie",
+                genre: "KPIs",
+                match: "Clarté",
+                duration: "Step 3",
+                description: "Pas d'action sans vision. Je définis des objectifs SMART (Spécifiques, Mesurables, Atteignables, Réalistes, Temporels). Qu'il s'agisse d'augmenter le taux de rétention, de booster l'acquisition ou de viraliser un contenu, chaque campagne doit servir un KPI business précis.",
+                skills: ["KPIs", "Mesure", "Focus"],
+                imgUrl: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=2015&auto=format&fit=crop"
+            },
+            {
+                id: 304,
+                title: "4. Proposer l'Action",
+                role: "Exécution",
+                genre: "Impact",
+                match: "Launch",
+                duration: "Step 4",
+                description: "L'idée doit rencontrer son public. Je conçois des dispositifs 360° qui maximisent les points de contact. L'exécution doit être irréprochable, avec une attention particulière portée au storytelling et à la créativité visuelle pour émerger dans une économie de l'attention saturée.",
+                skills: ["Créativité", "Cohérence", "Impact"],
+                imgUrl: "https://images.unsplash.com/photo-1493612276216-ee3925520721?q=80&w=1964&auto=format&fit=crop"
+            }
+        ];
+
+        // --- FUNCTIONS ---
+
+        // Render Rows
+        function renderRow(containerId, items) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = items.map(item => `
+                <div onclick="openModalById('${containerId}', ${item.id})" class="flex-none w-64 md:w-72 rounded-md bg-[#181818] cursor-pointer transition-all duration-300 ease-out hover:scale-105 hover:z-20 relative overflow-hidden shadow-lg group/card ring-transparent hover:ring-2 hover:ring-white">
+                    <div class="relative h-40 w-full">
+                        <img src="${item.imgUrl}" alt="${item.title}" class="w-full h-full object-cover transform transition duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#141414] via-transparent to-transparent opacity-90"></div>
+                        <div class="absolute bottom-2 left-3 right-3">
+                            <h3 class="font-bold text-white text-lg leading-tight drop-shadow-md">${item.title}</h3>
+                        </div>
+                    </div>
+                    <div class="p-3 bg-[#181818]">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-green-400 text-xs font-bold">${item.match}</span>
+                        </div>
+                        <div class="flex flex-wrap gap-2 text-[10px] text-gray-400 font-medium">
+                            <span>${item.role || item.subtitle}</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Initialize Content
+        document.addEventListener('DOMContentLoaded', () => {
+            renderRow('experiences-list', experiences);
+            renderRow('passions-list', passions);
+            renderRow('method-list', methodologie);
+            lucide.createIcons();
+            
+            // Navbar Scroll Effect
+            window.addEventListener('scroll', () => {
+                const nav = document.getElementById('navbar');
+                if (window.scrollY > 0) {
+                    nav.classList.add('bg-[#141414]', 'shadow-lg');
+                    nav.classList.remove('bg-gradient-to-b');
+                } else {
+                    nav.classList.remove('bg-[#141414]', 'shadow-lg');
+                    nav.classList.add('bg-gradient-to-b');
+                }
+            });
+        });
+
+        // Modal Logic
+        function openModalById(type, id) {
+            let item;
+            if (type === 'experiences-list') item = experiences.find(i => i.id === id);
+            else if (type === 'passions-list') item = passions.find(i => i.id === id);
+            else if (type === 'method-list') item = methodologie.find(i => i.id === id);
+            
+            if (item) openModalContent(item);
+        }
+
+        function openModal(type) {
+            if (type === 'positionnement') openModalContent(positionnementContent);
+        }
+
+        function openModalContent(item) {
+            document.getElementById('modal-img').src = item.imgUrl;
+            document.getElementById('modal-title').innerText = item.title;
+            document.getElementById('modal-match').innerText = item.match;
+            document.getElementById('modal-duration').innerText = item.duration;
+            document.getElementById('modal-role').innerText = item.role || item.subtitle || '';
+            document.getElementById('modal-desc').innerHTML = item.description;
+            document.getElementById('modal-genre').innerText = item.genre || 'Passion';
+            
+            const skillsContainer = document.getElementById('modal-skills');
+            skillsContainer.innerHTML = item.skills.map(skill => `
+                <span class="text-sm text-gray-200 bg-zinc-800 px-3 py-1.5 rounded border border-zinc-700 shadow-sm">${skill}</span>
+            `).join('');
+
+            document.getElementById('modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        function copyEmail() {
+            const email = "cesar.maunoury04@em-normandie.fr";
+            const textArea = document.createElement("textarea");
+            textArea.value = email;
+            textArea.style.position = "fixed";
+            textArea.style.left = "-9999px";
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+            
+            try {
+                document.execCommand('copy');
+                document.getElementById('email-icon-area').classList.add('hidden');
+                document.getElementById('email-success-area').classList.remove('hidden');
+                setTimeout(() => {
+                    document.getElementById('email-icon-area').classList.remove('hidden');
+                    document.getElementById('email-success-area').classList.add('hidden');
+                }, 2000);
+            } catch (err) {
+                console.error('Erreur copie', err);
+            }
+            document.body.removeChild(textArea);
+        }
+    </script>
+</body>
+</html>
